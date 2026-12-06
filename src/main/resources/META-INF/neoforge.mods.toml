@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[4.0,)"
+license="MIT"
+
+[[mods]]
+modId="kaffeid"
+version="${file.jarVersion}"
+displayName="Kaffeid Mod"
+description="Caffeine mechanics, energy drinks, and Create production lines."
+authors="Andrew Hartmann"
+displayURL="https://ahartmann.me"
+
+[[dependencies.kaffeid]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.kaffeid]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
