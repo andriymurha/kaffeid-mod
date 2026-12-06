@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": { "item": "kaffeid:green_coffee_bean" },
+  "result": { "id": "kaffeid:roasted_coffee_bean" }
+}

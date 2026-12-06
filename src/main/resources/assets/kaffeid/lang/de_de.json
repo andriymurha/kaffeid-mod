@@ -1,0 +1,29 @@
+{
+  "itemGroup.kaffeid": "Kaffeid",
+  "block.kaffeid.coffee_bush": "Kaffeebusch",
+  "item.kaffeid.green_coffee_bean": "Grüne Kaffeebohne",
+  "item.kaffeid.roasted_coffee_bean": "Geröstete Kaffeebohne",
+  "item.kaffeid.ground_coffee": "Gemahlener Kaffee",
+  "item.kaffeid.caffeine_powder": "Koffeinpulver",
+  "item.kaffeid.taurine_powder": "Taurinpulver",
+  "item.kaffeid.sweetener_powder": "Süßstoffpulver",
+  "item.kaffeid.empty_can": "Leere Dose",
+  "item.kaffeid.energy_can": "Energy-Drink",
+
+  "item.kaffeid.non_stop_original": "Non Stop Original",
+  "item.kaffeid.non_stop_boost": "Non Stop Boost",
+  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Limited",
+  "item.kaffeid.pit_bull": "Pit Bull Energy",
+  "item.kaffeid.burn_original": "Burn Original",
+  "item.kaffeid.revo_alco": "REVO Alco Energy",
+
+  "effect.kaffeid.vigor": "Vitalität",
+  "effect.kaffeid.intoxication": "Rausch",
+  "effect.kaffeid.cardiac_arrest": "Herzstillstand",
+
+  "death.attack.kaffeid.cardiac_arrest": "%1$s erlitt durch zu viel Vitalität einen Herzstillstand",
+  "death.attack.kaffeid.cardiac_arrest.player": "%1$s erlitt im Kampf gegen %2$s einen Herzstillstand",
+
+  "tooltip.kaffeid.caffeine": "Koffein: %s mg",
+  "tooltip.kaffeid.alcohol": "Alkoholgehalt: %s%%"
+}

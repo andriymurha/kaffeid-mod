@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaffeid:item/instant_coffee_jar"
+  }
+}

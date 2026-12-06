@@ -1,0 +1,11 @@
+{
+  "brand": "Pit Bull",
+  "base_color": "#164A2B",
+  "wave_color": "#7AE59E",
+  "caffeine": 35,
+  "alcohol": 0,
+  "effects": [
+    { "effect": "kaffeid:vigor", "duration": 1800, "amplifier": 0 },
+    { "effect": "minecraft:jump_boost", "duration": 1800, "amplifier": 1 }
+  ]
+}

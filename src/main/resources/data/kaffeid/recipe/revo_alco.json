@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kaffeid:empty_can"
+    },
+    {
+      "item": "kaffeid:caffeine_powder"
+    },
+    {
+      "item": "kaffeid:taurine_powder"
+    },
+    {
+      "item": "kaffeid:sweetener_powder"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    }
+  ],
+  "result": {
+    "id": "kaffeid:revo_alco",
+    "count": 1
+  }
+}

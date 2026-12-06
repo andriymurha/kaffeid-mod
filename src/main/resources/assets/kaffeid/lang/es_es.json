@@ -1,0 +1,29 @@
+{
+  "itemGroup.kaffeid": "Kaffeid",
+  "block.kaffeid.coffee_bush": "Arbusto de café",
+  "item.kaffeid.green_coffee_bean": "Grano de café verde",
+  "item.kaffeid.roasted_coffee_bean": "Grano de café tostado",
+  "item.kaffeid.ground_coffee": "Café molido",
+  "item.kaffeid.caffeine_powder": "Cafeína en polvo",
+  "item.kaffeid.taurine_powder": "Taurina en polvo",
+  "item.kaffeid.sweetener_powder": "Edulcorante en polvo",
+  "item.kaffeid.empty_can": "Lata vacía",
+  "item.kaffeid.energy_can": "Bebida energética",
+
+  "item.kaffeid.non_stop_original": "Non Stop Original",
+  "item.kaffeid.non_stop_boost": "Non Stop Boost",
+  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Limited",
+  "item.kaffeid.pit_bull": "Pit Bull Energy",
+  "item.kaffeid.burn_original": "Burn Original",
+  "item.kaffeid.revo_alco": "REVO Alco Energy",
+
+  "effect.kaffeid.vigor": "Vigor",
+  "effect.kaffeid.intoxication": "Intoxicación",
+  "effect.kaffeid.cardiac_arrest": "Paro cardíaco",
+
+  "death.attack.kaffeid.cardiac_arrest": "%1$s sufrió un paro cardíaco por exceso de vigor",
+  "death.attack.kaffeid.cardiac_arrest.player": "%1$s sufrió un paro cardíaco mientras luchaba contra %2$s",
+
+  "tooltip.kaffeid.caffeine": "Cafeína: %s mg",
+  "tooltip.kaffeid.alcohol": "Graduación alcohólica: %s%%"
+}

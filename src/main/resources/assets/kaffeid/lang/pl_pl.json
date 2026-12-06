@@ -1,0 +1,29 @@
+{
+  "itemGroup.kaffeid": "Kaffeid",
+  "block.kaffeid.coffee_bush": "Krzew kawowy",
+  "item.kaffeid.green_coffee_bean": "Zielone ziarna kawy",
+  "item.kaffeid.roasted_coffee_bean": "Palone ziarna kawy",
+  "item.kaffeid.ground_coffee": "Kawa mielona",
+  "item.kaffeid.caffeine_powder": "Kofeina",
+  "item.kaffeid.taurine_powder": "Tauryna",
+  "item.kaffeid.sweetener_powder": "Słodzik",
+  "item.kaffeid.empty_can": "Pusta puszka",
+  "item.kaffeid.energy_can": "Napój energetyczny",
+
+  "item.kaffeid.non_stop_original": "Non Stop Original",
+  "item.kaffeid.non_stop_boost": "Non Stop Boost",
+  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Limited",
+  "item.kaffeid.pit_bull": "Pit Bull Energy",
+  "item.kaffeid.burn_original": "Burn Original",
+  "item.kaffeid.revo_alco": "REVO Alco Energy",
+
+  "effect.kaffeid.vigor": "Wigor",
+  "effect.kaffeid.intoxication": "Upojenie",
+  "effect.kaffeid.cardiac_arrest": "Zatrzymanie akcji serca",
+
+  "death.attack.kaffeid.cardiac_arrest": "%1$s doznał zatrzymania akcji serca przez nadmiar wigoru",
+  "death.attack.kaffeid.cardiac_arrest.player": "%1$s doznał zatrzymania akcji serca podczas walki z %2$s",
+
+  "tooltip.kaffeid.caffeine": "Kofeina: %s mg",
+  "tooltip.kaffeid.alcohol": "Zawartość alkoholu: %s%%"
+}

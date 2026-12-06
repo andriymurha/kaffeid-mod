@@ -1,0 +1,10 @@
+{
+  "brand": "Non Stop",
+  "base_color": "#16347A",
+  "wave_color": "#24B3D6",
+  "caffeine": 32,
+  "alcohol": 0,
+  "effects": [
+    { "effect": "kaffeid:vigor", "duration": 2400, "amplifier": 0 }
+  ]
+}

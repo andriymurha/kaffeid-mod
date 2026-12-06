@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_jungle",
+  "features": "kaffeid:coffee_bush_patch",
+  "step": "vegetal_decoration"
+}

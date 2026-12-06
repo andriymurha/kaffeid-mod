@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "kaffeid:item/non_stop_original"
-  }
+  "parent": "kaffeid:item/energy_can"
 }

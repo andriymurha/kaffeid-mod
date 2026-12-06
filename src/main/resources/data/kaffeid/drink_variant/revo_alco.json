@@ -1,0 +1,12 @@
+{
+  "brand": "REVO",
+  "base_color": "#171124",
+  "wave_color": "#E82C7A",
+  "caffeine": 40,
+  "alcohol": 50,
+  "effects": [
+    { "effect": "kaffeid:vigor", "duration": 1800, "amplifier": 0 },
+    { "effect": "minecraft:strength", "duration": 1200, "amplifier": 0 },
+    { "effect": "kaffeid:intoxication", "duration": 1600, "amplifier": 0 }
+  ]
+}

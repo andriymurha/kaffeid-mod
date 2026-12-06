@@ -1,263 +1,596 @@
+import json
 from pathlib import Path
 from PIL import Image
 
-# Шляхи до ресурсів Kaffeid Mod
 ASSETS_DIR = Path("src/main/resources/assets/kaffeid")
-TEXTURES_DIR = ASSETS_DIR / "textures" / "item"
-MODELS_DIR = ASSETS_DIR / "models" / "item"
+DATA_DIR = Path("src/main/resources/data")
 
-TEXTURES_DIR.mkdir(parents=True, exist_ok=True)
-MODELS_DIR.mkdir(parents=True, exist_ok=True)
+ITEM_TEXTURES_DIR = ASSETS_DIR / "textures" / "item"
+ITEM_MODELS_DIR = ASSETS_DIR / "models" / "item"
+BLOCK_TEXTURES_DIR = ASSETS_DIR / "textures" / "block"
+BLOCK_MODELS_DIR = ASSETS_DIR / "models" / "block"
+BLOCKSTATES_DIR = ASSETS_DIR / "blockstates"
+EFFECT_TEXTURES_DIR = ASSETS_DIR / "textures" / "mob_effect"
+
+RECIPE_DIR = DATA_DIR / "kaffeid" / "recipe"
+CREATE_RECIPE_DIR = RECIPE_DIR / "compat" / "create"
+COMMON_DRINKS_TAG_DIR = DATA_DIR / "c" / "tags" / "item"
+
+for directory in (
+        ITEM_TEXTURES_DIR,
+        ITEM_MODELS_DIR,
+        BLOCK_TEXTURES_DIR,
+        BLOCK_MODELS_DIR,
+        BLOCKSTATES_DIR,
+        EFFECT_TEXTURES_DIR,
+        RECIPE_DIR,
+        CREATE_RECIPE_DIR,
+        COMMON_DRINKS_TAG_DIR,
+):
+    directory.mkdir(parents=True, exist_ok=True)
 
 
 def hex_to_rgba(hex_color: str) -> tuple[int, int, int, int]:
-    hex_color = hex_color.lstrip("#")
-    return (
-        int(hex_color[0:2], 16),
-        int(hex_color[2:4], 16),
-        int(hex_color[4:6], 16),
-        255,
-    )
+    h = hex_color.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), 255)
 
 
-def render_item(name: str, palette: dict[str, str], grid: list[str], generate_model: bool = True) -> None:
-    height = len(grid)
-    rows = [row.split() for row in grid]
+def write_json(path: Path, data: dict) -> None:
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    print(f"[OK] JSON:  {path}")
+
+
+def save_grid_png(output_path: Path, palette: dict[str, str], grid: list[str]) -> None:
+    rows = [r.split() for r in grid]
+    height = len(rows)
+    assert height > 0 and all(len(r) == len(rows[0]) for r in rows), f"{output_path.name}: рядки сітки мають бути однакової ширини"
     width = len(rows[0])
 
-    assert height == 16 and all(len(r) == 16 for r in rows), f"{name}: сітка має бути рівно 16x16"
-
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    pixels = img.load()
-
+    px = img.load()
     for y, row in enumerate(rows):
-        for x, symbol in enumerate(row):
-            if symbol == ".":
-                continue
-            if symbol not in palette:
-                raise ValueError(f"{name}: невідомий символ '{symbol}' у ({x}, {y})")
-            pixels[x, y] = hex_to_rgba(palette[symbol])
+        for x, sym in enumerate(row):
+            if sym != ".":
+                px[x, y] = hex_to_rgba(palette[sym])
 
-    tex_path = TEXTURES_DIR / f"{name}.png"
-    img.save(tex_path, "PNG")
-    print(f"[OK] Текстура: {tex_path}")
-
-    if generate_model:
-        model_path = MODELS_DIR / f"{name}.json"
-        model_json = (
-            '{\n'
-            '  "parent": "minecraft:item/generated",\n'
-            '  "textures": {\n'
-            f'    "layer0": "kaffeid:item/{name}"\n'
-            '  }\n'
-            '}\n'
-        )
-        model_path.write_text(model_json, encoding="utf-8")
-        print(f"[OK] Модель:   {model_path}")
+    img.save(output_path, "PNG")
+    print(f"[OK] PNG:   {output_path}")
 
 
-# --- ОПИС ПРЕДМЕТІВ ---
+def generate_simple_item(name: str, palette: dict[str, str], grid: list[str]) -> None:
+    save_grid_png(ITEM_TEXTURES_DIR / f"{name}.png", palette, grid)
+    write_json(ITEM_MODELS_DIR / f"{name}.json", {
+        "parent": "minecraft:item/generated",
+        "textures": {"layer0": f"kaffeid:item/{name}"}
+    })
+
+
+# --- 1. ЗВИЧАЙНІ ПРЕДМЕТИ ---
 
 POWDER_GRID = [
     ". . . . . . . . . . . . . . . .",
     ". . . . . . . . . . . . . . . .",
     ". . . . . . . . . . . . . . . .",
     ". . . . . . . # # . . . . . . .",
-    ". . . . . . # H B # . . . . . .",
-    ". . . . . # H H B S # . . . . .",
-    ". . . . # H B B B S S # . . . .",
-    ". . . # H B B H B S S S # . . .",
-    ". . # B B B B B B S S S S # . .",
-    ". # B B B B B B B B S S S S # .",
-    ". # # # # # # # # # # # # # # .",
-    ". . . . H . . . . S . . . . . .",
-    ". . . . . . . B . . . H . . . .",
+    ". . . . . . # H L # . . . . . .",
+    ". . . . . # H L B S # . . . . .",
+    ". . . . # L L B B S D # . . . .",
+    ". . . # L B H B S B S D # . . .",
+    ". . # L B B B S S B S D D # . .",
+    ". # L B B L B S B S S D D D # .",
+    "# L B B B B S S S S D D D D D #",
+    "# B B S B S S D D D D S D D D #",
+    ". # # D D # # # D D # # D D # .",
+    ". . L . # # . . # # . B . S . .",
+    ". . . . . . . L . . . . . . . .",
     ". . . . . . . . . . . . . . . .",
+]
+
+BEAN_GRID = [
+    ". . . . . . . . . . . . . . . .",
+    ". . . . . . . . . . . . . . . .",
+    ". . . . . . # # # # . . . . . .",
+    ". . . . # # L L B S # # . . . .",
+    ". . . # L H L B C S S D # . . .",
+    ". . # L H B B C D B S S D # . .",
+    ". . # L B B C D S B B S D # . .",
+    ". . # B B B C D S B B S D # . .",
+    ". . # B B S C D B B S S D # . .",
+    ". . # B B S S C D B S D D # . .",
+    ". . # S B S S C D S S D D # . .",
+    ". . . # S S S C D S D D # . . .",
+    ". . . . # # D D D D # # . . . .",
+    ". . . . . . # # # # . . . . . .",
     ". . . . . . . . . . . . . . . .",
     ". . . . . . . . . . . . . . . .",
 ]
 
-ITEMS = {
+SIMPLE_ITEMS = {
     "caffeine_powder": {
-        "palette": {
-            "#": "#7A756E",
-            "S": "#B8B2A8",
-            "B": "#E3DDD3",
-            "H": "#FAF7F2",
-        },
+        "palette": {"#": "#635D56", "D": "#9C948A", "S": "#C2B9AE", "B": "#E3DBD1", "L": "#F5EFE9", "H": "#FFFFFF"},
         "grid": POWDER_GRID,
     },
     "taurine_powder": {
-        "palette": {
-            "#": "#5B6E7A",
-            "S": "#9BB3C2",
-            "B": "#D4E6F2",
-            "H": "#FFFFFF",
-        },
+        "palette": {"#": "#4A6170", "D": "#7D9BAE", "S": "#A8C3D4", "B": "#D2E6F2", "L": "#EBF5FC", "H": "#FFFFFF"},
         "grid": POWDER_GRID,
     },
     "sweetener_powder": {
-        "palette": {
-            "#": "#856B72",
-            "S": "#C9A7B0",
-            "B": "#F2DCE2",
-            "H": "#FFF7F9",
-        },
+        "palette": {"#": "#73545E", "D": "#AD8490", "S": "#CFA8B3", "B": "#EDD1D9", "L": "#FAEBEE", "H": "#FFFFFF"},
         "grid": POWDER_GRID,
     },
     "ground_coffee": {
-        "palette": {
-            "#": "#241308",
-            "S": "#3D210E",
-            "B": "#5C3216",
-            "H": "#7D4722",
-        },
+        "palette": {"#": "#1F0F06", "D": "#33190B", "S": "#4D2712", "B": "#69371A", "L": "#8A4B26", "H": "#AD6336"},
         "grid": POWDER_GRID,
     },
-    "empty_can": {
-        "palette": {
-            "#": "#3D434D",  # контур
-            "S": "#6E7785",  # тінь алюмінію
-            "B": "#A4B0C2",  # база алюмінію
-            "H": "#DCE4F0",  # блік зліва
-            "T": "#23272E",  # отвір / язичок зверху
-        },
-        "grid": [
-            ". . . . . . . . . . . . . . . .",
-            ". . . . . # # # # # # . . . . .",
-            ". . . . # H B B T T S # . . . .",
-            ". . . . # H B B B B S # . . . .",
-            ". . . . # H H B B B S # . . . .",
-            ". . . . # H H B B B S # . . . .",
-            ". . . . # H H B B B S # . . . .",
-            ". . . . # H H B B B S # . . . .",
-            ". . . . # H H B B B S # . . . .",
-            ". . . . # H H B B B S # . . . .",
-            ". . . . # H H B B B S # . . . .",
-            ". . . . # H B B B B S # . . . .",
-            ". . . . # H B B B B S # . . . .",
-            ". . . . . # # # # # # . . . . .",
-            ". . . . . . . . . . . . . . . .",
-            ". . . . . . . . . . . . . . . .",
-        ],
-    },
     "green_coffee_bean": {
-        "palette": {
-            "#": "#3B5236",  # темно-зелений контур
-            "C": "#253622",  # глибока борозенка по центру
-            "S": "#628258",  # тінь
-            "B": "#87AD7A",  # основний колір зеленого зерна
-            "H": "#B2D4A5",  # легкий блік
-        },
-        "grid": [
-            ". . . . . . . . . . . . . . . .",
-            ". . . . . . . . . . . . . . . .",
-            ". . . . . . # # # # . . . . . .",
-            ". . . . . # H B B S # . . . . .",
-            ". . . . # H B C B S # . . . . .",
-            ". . . # H B B C B S # . . . . .",
-            ". . . # B B B C B S # . . . . .",
-            ". . . # B B B C B S # . . . . .",
-            ". . . # B B B C B S # . . . . .",
-            ". . . # B B B C B S # . . . . .",
-            ". . . # B B B C S S # . . . . .",
-            ". . . . # B S C S S # . . . . .",
-            ". . . . . # S S S # . . . . . .",
-            ". . . . . . # # # # . . . . . .",
-            ". . . . . . . . . . . . . . . .",
-            ". . . . . . . . . . . . . . . .",
-        ],
+        "palette": {"#": "#263822", "C": "#1B2918", "D": "#3E5938", "S": "#577A4F", "B": "#79A16E", "L": "#9CC48F", "H": "#C5E6B8"},
+        "grid": BEAN_GRID,
     },
     "roasted_coffee_bean": {
-        "palette": {
-            "#": "#241107",  # темний контур обсмажки
-            "C": "#140803",  # темна борозенка
-            "S": "#4A230E",  # тінь
-            "B": "#6E3717",  # основний коричневий
-            "H": "#964F24",  # теплий блік після обсмажки
-        },
-        "grid": [
-            ". . . . . . . . . . . . . . . .",
-            ". . . . . . . . . . . . . . . .",
-            ". . . . . . # # # # . . . . . .",
-            ". . . . . # H B B S # . . . . .",
-            ". . . . # H B C B S # . . . . .",
-            ". . . # H B B C B S # . . . . .",
-            ". . . # B B B C B S # . . . . .",
-            ". . . # B B B C B S # . . . . .",
-            ". . . # B B B C B S # . . . . .",
-            ". . . # B B B C B S # . . . . .",
-            ". . . # B B B C S S # . . . . .",
-            ". . . . # B S C S S # . . . . .",
-            ". . . . . # S S S # . . . . . .",
-            ". . . . . . # # # # . . . . . .",
-            ". . . . . . . . . . . . . . . .",
-            ". . . . . . . . . . . . . . . .",
-        ],
+        "palette": {"#": "#1C0B04", "C": "#120602", "D": "#361709", "S": "#522510", "B": "#733719", "L": "#994D26", "H": "#C26B3C"},
+        "grid": BEAN_GRID,
     },
-    "non_stop_original": {
-        "palette": {
-            "#": "#1A1E26",  # контур банки
-            "H": "#E6ECF5",  # срібний блік
-            "B": "#AEB6C4",  # основне срібло
-            "S": "#6A7382",  # тінь металу
-            "N": "#16245C",  # темно-синя діагональ
-            "M": "#0B74C4",  # синя діагональ
-            "C": "#24BDD6",  # бірюзова діагональ
-            "W": "#FFFFFF",  # білий текст NON STOP
-            "R": "#E0283B",  # червона плашка ORIGINAL
-        },
+    "empty_can": {
+        "palette": {"#": "#2B3038", "T": "#4E5663", "R": "#B8C4D4", "D": "#5E6775", "S": "#828D9E", "B": "#A8B5C7", "L": "#CFD9E8", "H": "#F2F7FF"},
         "grid": [
             ". . . . . . . . . . . . . . . .",
             ". . . . . # # # # # # . . . . .",
-            ". . . . # H B B S S S # . . . .",
-            ". . . . # H N B M C S # . . . .",
-            ". . . . # N N M C C B # . . . .",
-            ". . . . # N W W W C B # . . . .",
-            ". . . . # N M C C B S # . . . .",
-            ". . . . # M W W W B S # . . . .",
-            ". . . . # M C R R R S # . . . .",
-            ". . . . # N M C B B S # . . . .",
-            ". . . . # N M B B S S # . . . .",
-            ". . . . # H N B S S S # . . . .",
-            ". . . . # H B B S S S # . . . .",
+            ". . . . # R H L B S T # . . . .",
+            ". . . # H L B B S S D T # . . .",
+            ". . . # H L B B S S D D # . . .",
+            ". . . # H L L B S S D D # . . .",
+            ". . . # H L L B S S D D # . . .",
+            ". . . # H L B B S S D D # . . .",
+            ". . . # H L B B S S D D # . . .",
+            ". . . # H L B B S S D D # . . .",
+            ". . . # H L B B S S D D # . . .",
+            ". . . # H L B B S S D D # . . .",
+            ". . . # L B B S S D D T # . . .",
+            ". . . . # R L B S D T # . . . .",
             ". . . . . # # # # # # . . . . .",
-            ". . . . . . . . . . . . . . . .",
-            ". . . . . . . . . . . . . . . .",
-        ],
-    },
-    "non_stop_boost": {
-        "palette": {
-            "#": "#1A1824",  # контур банки
-            "H": "#E6ECF5",  # срібний блік
-            "B": "#AEB6C4",  # основне срібло
-            "S": "#6A7382",  # тінь металу
-            "D": "#2C1854",  # темно-фіолетова діагональ
-            "V": "#593B9E",  # фіолетова діагональ
-            "P": "#9E367A",  # пурпурово-рожева діагональ
-            "W": "#FFFFFF",  # білий текст NON STOP BOOST
-        },
-        "grid": [
-            ". . . . . . . . . . . . . . . .",
-            ". . . . . # # # # # # . . . . .",
-            ". . . . # H B B S S S # . . . .",
-            ". . . . # H D B V P S # . . . .",
-            ". . . . # D D V P P B # . . . .",
-            ". . . . # D W W W P B # . . . .",
-            ". . . . # D V P P B S # . . . .",
-            ". . . . # V W W W B S # . . . .",
-            ". . . . # V P W W B S # . . . .",
-            ". . . . # D V P B B S # . . . .",
-            ". . . . # D V B B S S # . . . .",
-            ". . . . # H D B S S S # . . . .",
-            ". . . . # H B B S S S # . . . .",
-            ". . . . . # # # # # # . . . . .",
-            ". . . . . . . . . . . . . . . .",
             ". . . . . . . . . . . . . . . .",
         ],
     },
 }
 
+# --- 2. 3-ШАРОВА БАЗОВА МОДЕЛЬ БЛЯШАНКИ + МОДЕЛІ ВСІХ СМАКІВ ---
+
+ENERGY_CANS = [
+    "non_stop_original",
+    "non_stop_boost",
+    "non_stop_stalker",
+    "non_stop_stalker_red",
+    "pit_bull",
+    "burn_original",
+    "revo_alco",
+]
+
+
+def generate_layered_energy_cans() -> None:
+    metal_pal = {"#": "#1B1E26", "T": "#5C6473", "R": "#B8C4D4", "H": "#F2F7FF", "D": "#7A8494"}
+    metal_grid = [
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . # # # # # # . . . . .",
+        ". . . . # H R R R D T # . . . .",
+        ". . . # . . . . . . . . # . . .",
+        ". . . # . . . . . . . . # . . .",
+        ". . . # . . . . . . . . # . . .",
+        ". . . # . . . . . . . . # . . .",
+        ". . . # . . . . . . . . # . . .",
+        ". . . # . . . . . . . . # . . .",
+        ". . . # . . . . . . . . # . . .",
+        ". . . # . . . . . . . . # . . .",
+        ". . . # . . . . . . . . # . . .",
+        ". . . # R R R R R D D T # . . .",
+        ". . . . # H R R D D T # . . . .",
+        ". . . . . # # # # # # . . . . .",
+        ". . . . . . . . . . . . . . . .",
+    ]
+
+    base_pal = {"H": "#FFFFFF", "L": "#EBEBEB", "B": "#D4D4D4", "S": "#B8B8B8", "D": "#999999"}
+    base_grid = [
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . H L B B S S D D . . . .",
+        ". . . . H L B . . S S D . . . .",
+        ". . . . H L . . B S S D . . . .",
+        ". . . . H . . . . S S D . . . .",
+        ". . . . H L B . . S S D . . . .",
+        ". . . . H L . . B S S D . . . .",
+        ". . . . L . . . . S S D . . . .",
+        ". . . . L B B . . S S D . . . .",
+        ". . . . B B S S S S D D . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+    ]
+
+    wave_pal = {"W": "#FFFFFF", "G": "#E0E0E0"}
+    wave_grid = [
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . W W . . . . . . .",
+        ". . . . . . W W . . . . . . . .",
+        ". . . . . W W W W . . . . . . .",
+        ". . . . . . . W W . . . . . . .",
+        ". . . . . . W W . . . . . . . .",
+        ". . . . . W W W W G . . . . . .",
+        ". . . . . . . W W G . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+    ]
+
+    save_grid_png(ITEM_TEXTURES_DIR / "can_layer0_base.png", base_pal, base_grid)
+    save_grid_png(ITEM_TEXTURES_DIR / "can_layer1_wave.png", wave_pal, wave_grid)
+    save_grid_png(ITEM_TEXTURES_DIR / "can_layer2_metal.png", metal_pal, metal_grid)
+
+    write_json(ITEM_MODELS_DIR / "energy_can.json", {
+        "parent": "minecraft:item/generated",
+        "textures": {
+            "layer0": "kaffeid:item/can_layer0_base",
+            "layer1": "kaffeid:item/can_layer1_wave",
+            "layer2": "kaffeid:item/can_layer2_metal"
+        }
+    })
+
+    for can_id in ENERGY_CANS:
+        write_json(ITEM_MODELS_DIR / f"{can_id}.json", {
+            "parent": "kaffeid:item/energy_can"
+        })
+
+    write_json(COMMON_DRINKS_TAG_DIR / "drinks.json", {
+        "replace": False,
+        "values": [f"kaffeid:{can_id}" for can_id in ENERGY_CANS]
+    })
+
+
+# --- 3. АВТОГЕНЕРАЦІЯ РЕЦЕПТІВ (ВАНІЛЬ + CREATE) ---
+
+BASE_CAN_INGREDIENTS = [
+    "kaffeid:empty_can",
+    "kaffeid:caffeine_powder",
+    "kaffeid:taurine_powder",
+    "kaffeid:sweetener_powder",
+]
+
+DRINK_RECIPES = {
+    "non_stop_original": [],
+    "non_stop_boost": [
+        "minecraft:sweet_berries",
+        "kaffeid:caffeine_powder",
+        "kaffeid:taurine_powder",
+    ],
+    "non_stop_stalker": [
+        "minecraft:melon_slice",
+        "minecraft:glowstone_dust",
+    ],
+    "non_stop_stalker_red": [
+        "minecraft:redstone",
+        "minecraft:glowstone_dust",
+    ],
+    "pit_bull": [
+        "minecraft:apple",
+    ],
+    "burn_original": [
+        "minecraft:blaze_powder",
+    ],
+    "revo_alco": [
+        "minecraft:fermented_spider_eye",
+        "minecraft:sweet_berries",
+    ],
+}
+
+
+def generate_recipes() -> None:
+    write_json(RECIPE_DIR / "empty_can.json", {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+            "NNN",
+            "I I",
+            "NNN"
+        ],
+        "key": {
+            "N": {"item": "minecraft:iron_nugget"},
+            "I": {"item": "minecraft:iron_ingot"}
+        },
+        "result": {"id": "kaffeid:empty_can", "count": 4}
+    })
+
+    write_json(RECIPE_DIR / "roasted_coffee_bean.json", {
+        "type": "minecraft:smelting",
+        "ingredient": {"item": "kaffeid:green_coffee_bean"},
+        "result": {"id": "kaffeid:roasted_coffee_bean"},
+        "experience": 0.2,
+        "cookingtime": 200
+    })
+
+    write_json(RECIPE_DIR / "ground_coffee.json", {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": [
+            {"item": "kaffeid:roasted_coffee_bean"},
+            {"item": "kaffeid:roasted_coffee_bean"}
+        ],
+        "result": {"id": "kaffeid:ground_coffee", "count": 2}
+    })
+
+    write_json(RECIPE_DIR / "caffeine_powder.json", {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": [
+            {"item": "kaffeid:ground_coffee"},
+            {"item": "minecraft:sugar"}
+        ],
+        "result": {"id": "kaffeid:caffeine_powder", "count": 2}
+    })
+
+    write_json(RECIPE_DIR / "taurine_powder.json", {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": [
+            {"item": "minecraft:redstone"},
+            {"item": "minecraft:glowstone_dust"},
+            {"item": "minecraft:sugar"}
+        ],
+        "result": {"id": "kaffeid:taurine_powder", "count": 2}
+    })
+
+    write_json(RECIPE_DIR / "sweetener_powder.json", {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": [
+            {"item": "minecraft:sugar"},
+            {"item": "minecraft:honey_bottle"}
+        ],
+        "result": {"id": "kaffeid:sweetener_powder", "count": 2}
+    })
+
+    write_json(CREATE_RECIPE_DIR / "milling_coffee.json", {
+        "neoforge:conditions": [
+            {"type": "neoforge:mod_loaded", "modid": "create"}
+        ],
+        "type": "create:milling",
+        "ingredients": [
+            {"item": "kaffeid:roasted_coffee_bean"}
+        ],
+        "processing_time": 100,
+        "results": [
+            {"id": "kaffeid:ground_coffee", "count": 2},
+            {"id": "kaffeid:ground_coffee", "chance": 0.5}
+        ]
+    })
+
+    for drink_id, extras in DRINK_RECIPES.items():
+        all_items = BASE_CAN_INGREDIENTS + extras
+
+        vanilla_ingredients = [{"item": item} for item in all_items] + [{"item": "minecraft:water_bucket"}]
+        write_json(RECIPE_DIR / f"{drink_id}.json", {
+            "type": "minecraft:crafting_shapeless",
+            "ingredients": vanilla_ingredients,
+            "result": {
+                "id": f"kaffeid:{drink_id}",
+                "count": 1
+            }
+        })
+
+        create_ingredients = [{"item": item} for item in all_items] + [
+            {"type": "fluid_stack", "fluid": "minecraft:water", "amount": 250}
+        ]
+        write_json(CREATE_RECIPE_DIR / f"mixing_{drink_id}.json", {
+            "neoforge:conditions": [
+                {"type": "neoforge:mod_loaded", "modid": "create"}
+            ],
+            "type": "create:mixing",
+            "heat_requirement": "heated",
+            "ingredients": create_ingredients,
+            "results": [
+                {
+                    "id": f"kaffeid:{drink_id}",
+                    "count": 1
+                }
+            ]
+        })
+
+
+# --- 4. ІКОНКИ ЕФЕКТІВ (18x18) ---
+
+EFFECT_ICONS = {
+    "vigor": {
+        "palette": {"#": "#103B33", "D": "#1D8A74", "B": "#38D9A9", "L": "#96F2D7", "H": "#FFFFFF"},
+        "grid": [
+            ". . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . # # # # . . . . .",
+            ". . . . . . . . # L H H L # . . . .",
+            ". . . . . . . # L H B B L # . . . .",
+            ". . . . . . # L B B B L # . . . . .",
+            ". . . . . # L B B L L # . . . . . .",
+            ". . . . # L B B L # # # # # . . . .",
+            ". . . . # H B B L L L L H L # . . .",
+            ". . . . # # # # # # L B B L # . . .",
+            ". . . . . . . . . # L B B L # . . .",
+            ". . . . . . . . # L B B D # . . . .",
+            ". . . . . . . # L B B D # . . . . .",
+            ". . . . . . # L B B D # . . . . . .",
+            ". . . . . # L B D D # . . . . . . .",
+            ". . . . . # D D # # . . . . . . . .",
+            ". . . . . # # # . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . .",
+        ],
+    },
+    "intoxication": {
+        "palette": {"#": "#381227", "D": "#7A1F52", "B": "#D63384", "L": "#F783AC", "H": "#FFF0F6"},
+        "grid": [
+            ". . . . . . . . . . . . . . . . . .",
+            ". . . . . . . # # # # . . . . . . .",
+            ". . . . . . . # L L L # . . . . . .",
+            ". . . . . . . # D D D # . . . . . .",
+            ". . . . . . # L B B B L # . . . . .",
+            ". . . . . # L B H L B B L # . . . .",
+            ". . . . # L B B L L B B B L # . . .",
+            ". . . . # B B L D D L B B B # . . .",
+            ". . . # L B B B B B B B B B L # . .",
+            ". . . # L H B B L B B B B B L # . .",
+            ". . . # L B B B L B B H B B L # . .",
+            ". . . # L B B B B B B B B B L # . .",
+            ". . . # D B B B B B B B B B D # . .",
+            ". . . . # D D B B B B B D D # . . .",
+            ". . . . . # # D D D D D # # . . . .",
+            ". . . . . . . # # # # # # . . . . .",
+            ". . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . .",
+        ],
+    },
+    "cardiac_arrest": {
+        "palette": {"#": "#2B0609", "D": "#78121B", "B": "#D92638", "L": "#FF6B7B", "H": "#FFF5F5"},
+        "grid": [
+            ". . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . # # . . . . . . . .",
+            ". . . . . . . . # L # . . . . . . .",
+            ". . . . . . . . # B # . . . . . . .",
+            ". . . . . . . # L B L # . . . . . .",
+            ". . . . . . . # L H L # . . . . . .",
+            ". # # # # # # # B B B # # # # # # .",
+            ". # L B B B B L B H B L B B B B L #",
+            ". # # # # # # # L B L # # # # # # .",
+            ". . . . . . . # L B L # . . . . . .",
+            ". . . . . . . . # B # . . . . . . .",
+            ". . . . . . . . # D # . . . . . . .",
+            ". . . . . . . . # # . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . .",
+            ". . . . . . . . . . . . . . . . . .",
+        ],
+    },
+}
+
+
+def generate_effect_icons() -> None:
+    for effect_name, data in EFFECT_ICONS.items():
+        save_grid_png(EFFECT_TEXTURES_DIR / f"{effect_name}.png", data["palette"], data["grid"])
+
+
+# --- 5. КАВОВИЙ КУЩ (4 СТАДІЇ) ---
+
+BUSH_PALETTE = {
+    "#": "#162B14",
+    "D": "#23471E",
+    "G": "#366E2E",
+    "L": "#559E49",
+    "T": "#76BF63",
+    "B": "#4A2E1B",
+    "W": "#6E472B",
+    "F": "#F7F9F5",
+    "Y": "#E8C547",
+    "O": "#E8592C",
+    "R": "#C9242B",
+    "H": "#FF7A7E",
+}
+
+BUSH_STAGES = {
+    "coffee_bush_stage0": [
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . # # . . # # . . . . .",
+        ". . . . # T L # # L G # . . . .",
+        ". . . # T L G D D G D G # . . .",
+        ". . . . # # D B W D # # . . . .",
+        ". . . . . . # B W # . . . . . .",
+        ". . . . . . # B W # . . . . . .",
+        ". . . . . # B W B W # . . . . .",
+        ". . . . . # B B W B # . . . . .",
+    ],
+    "coffee_bush_stage1": [
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . # # . . # # . . . . .",
+        ". . . . # T L # # L G # . . . .",
+        ". . # # L G D G D G D G # # . .",
+        ". # T L G D G B W D G D G D # .",
+        ". . # G D B W B W B D G D # . .",
+        ". . . # # D B W B D # # # . . .",
+        ". . . . . # B W B # . . . . . .",
+        ". . . . . # B W B # . . . . . .",
+        ". . . . . # B W B # . . . . . .",
+        ". . . . # B W B W B # . . . . .",
+        ". . . . # B W B W B # . . . . .",
+        ". . . # B B W B W B B # . . . .",
+    ],
+    "coffee_bush_stage2": [
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . # # T L # # L G # # . . .",
+        ". . # T L G F F D G D G D # . .",
+        ". # T L G D F Y F G L G D G # .",
+        "# T L G D G D F D G D G F F D #",
+        ". # G D G B W D G D G D F Y F #",
+        ". # L G D B W B W D G D G F D #",
+        ". . # G D B W B W B D G D G # .",
+        ". . . # # D B W B D # # # # . .",
+        ". . . . . # B W B # . . . . . .",
+        ". . . . . # B W B # . . . . . .",
+        ". . . . . # B W B # . . . . . .",
+        ". . . . # B W B W B # . . . . .",
+        ". . . . # B W B W B # . . . . .",
+        ". . . # B B W B W B B # . . . .",
+    ],
+    "coffee_bush_stage3": [
+        ". . . . . . . . . . . . . . . .",
+        ". . . . . . . . . . . . . . . .",
+        ". . . # # T L # # L G # # . . .",
+        ". . # T L G H R D G D G D # . .",
+        ". # T L G D R R O G L G D G # .",
+        "# T L G D G D O D G D G H R D #",
+        ". # G H R B W D G D G D R R O #",
+        ". # L R R B W B W H R G G O D #",
+        ". . # G O B W B W R R D G G # .",
+        ". . . # # D B W B D # # # # . .",
+        ". . . . . # B W B # . . . . . .",
+        ". . . . . # B W B # . . . . . .",
+        ". . . . . # B W B # . . . . . .",
+        ". . . . # B W B W B # . . . . .",
+        ". . . . # B W B W B # . . . . .",
+        ". . . # B B W B W B B # . . . .",
+    ],
+}
+
+
+def generate_coffee_bush() -> None:
+    for stage_name, grid in BUSH_STAGES.items():
+        save_grid_png(BLOCK_TEXTURES_DIR / f"{stage_name}.png", BUSH_PALETTE, grid)
+        write_json(BLOCK_MODELS_DIR / f"{stage_name}.json", {
+            "parent": "minecraft:block/cross",
+            "render_type": "minecraft:cutout",
+            "textures": {"cross": f"kaffeid:block/{stage_name}"}
+        })
+
+    write_json(BLOCKSTATES_DIR / "coffee_bush.json", {
+        "variants": {
+            "age=0": {"model": "kaffeid:block/coffee_bush_stage0"},
+            "age=1": {"model": "kaffeid:block/coffee_bush_stage1"},
+            "age=2": {"model": "kaffeid:block/coffee_bush_stage2"},
+            "age=3": {"model": "kaffeid:block/coffee_bush_stage3"},
+        }
+    })
+
+
 if __name__ == "__main__":
-    for item_name, data in ITEMS.items():
-        render_item(item_name, data["palette"], data["grid"])
+    for item_name, data in SIMPLE_ITEMS.items():
+        generate_simple_item(item_name, data["palette"], data["grid"])
+    generate_layered_energy_cans()
+    generate_recipes()
+    generate_effect_icons()
+    generate_coffee_bush()

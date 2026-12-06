@@ -1,12 +1,29 @@
 {
-  "creativetab.kaffeid.main": "Kaffeid Mod",
-  "item.kaffeid.caffeine_powder": "Caffeine Powder",
-  "item.kaffeid.taurine_powder": "Taurine Powder",
-  "item.kaffeid.sweetener_powder": "Sweetener Powder",
+  "itemGroup.kaffeid": "Kaffeid",
+  "block.kaffeid.coffee_bush": "Coffee Bush",
   "item.kaffeid.green_coffee_bean": "Green Coffee Bean",
   "item.kaffeid.roasted_coffee_bean": "Roasted Coffee Bean",
   "item.kaffeid.ground_coffee": "Ground Coffee",
+  "item.kaffeid.caffeine_powder": "Caffeine Powder",
+  "item.kaffeid.taurine_powder": "Taurine Powder",
+  "item.kaffeid.sweetener_powder": "Sweetener Powder",
   "item.kaffeid.empty_can": "Empty Can",
+  "item.kaffeid.energy_can": "Energy Drink",
+
   "item.kaffeid.non_stop_original": "Non Stop Original",
-  "item.kaffeid.non_stop_boost": "Non Stop Boost"
+  "item.kaffeid.non_stop_boost": "Non Stop Boost",
+  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Limited",
+  "item.kaffeid.pit_bull": "Pit Bull Energy",
+  "item.kaffeid.burn_original": "Burn Original",
+  "item.kaffeid.revo_alco": "REVO Alco Energy",
+
+  "effect.kaffeid.vigor": "Vigor",
+  "effect.kaffeid.intoxication": "Intoxication",
+  "effect.kaffeid.cardiac_arrest": "Cardiac Arrest",
+
+  "death.attack.kaffeid.cardiac_arrest": "%1$s suffered cardiac arrest from excessive Vigor",
+  "death.attack.kaffeid.cardiac_arrest.player": "%1$s suffered cardiac arrest while fighting %2$s",
+
+  "tooltip.kaffeid.caffeine": "Caffeine: %s mg",
+  "tooltip.kaffeid.alcohol": "Alcohol: %s%%"
 }

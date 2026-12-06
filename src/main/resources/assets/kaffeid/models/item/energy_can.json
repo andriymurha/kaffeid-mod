@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kaffeid:item/can_layer0_base",
+    "layer1": "kaffeid:item/can_layer1_wave",
+    "layer2": "kaffeid:item/can_layer2_metal"
+  }
+}
