@@ -4,11 +4,12 @@ license="MIT"
 
 [[mods]]
 modId="kaffeid"
-version="${file.jarVersion}"
+version="0.1.0"
 displayName="Kaffeid Mod"
 description="Caffeine mechanics, energy drinks, and Create production lines."
 authors="Andrew Hartmann"
 displayURL="https://ahartmann.me"
+logoFile="assets/kaffeid/textures/title.png"
 
 [[dependencies.kaffeid]]
 modId="neoforge"

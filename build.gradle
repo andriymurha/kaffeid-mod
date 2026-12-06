@@ -41,13 +41,13 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = [
-            mod_version: mod_version,
-            mod_id     : mod_id
-    ]
-    inputs.properties replaceProperties
-    filesMatching(['META-INF/neoforge.mods.toml']) {
-        expand replaceProperties
-    }
-}
+//tasks.named('processResources', ProcessResources).configure {
+//    var replaceProperties = [
+//            mod_version: mod_version,
+//            mod_id     : mod_id
+//    ]
+//    inputs.properties replaceProperties
+//    filesMatching(['META-INF/neoforge.mods.toml']) {
+//        expand replaceProperties
+//    }
+//}
