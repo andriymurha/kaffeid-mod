@@ -1,5 +1,5 @@
 {
-  "itemGroup.kaffeid": "Kaffeid",
+  "itemGroup.kaffeid": "Kaffeid — Energéticos e café",
   "block.kaffeid.coffee_bush": "Arbusto de café",
   "item.kaffeid.green_coffee_bean": "Grão de café verde",
   "item.kaffeid.roasted_coffee_bean": "Grão de café torrado",
@@ -10,9 +10,16 @@
   "item.kaffeid.empty_can": "Lata vazia",
   "item.kaffeid.energy_can": "Bebida energética",
 
+  "item.kaffeid.coffee_cup": "Caneca de cerâmica",
+  "item.kaffeid.jacobs_3in1": "Sachê Jacobs Monarch 3 em 1",
+  "item.kaffeid.maccoffee_3in1": "Sachê MacCoffee 3 em 1 Original",
+  "item.kaffeid.jacobs_coffee": "Café Jacobs Monarch quente",
+  "item.kaffeid.maccoffee_coffee": "Café MacCoffee Original quente",
+
   "item.kaffeid.non_stop_original": "Non Stop Original",
   "item.kaffeid.non_stop_boost": "Non Stop Boost",
-  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Limited",
+  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Moonlight",
+  "item.kaffeid.non_stop_stalker_red": "Non Stop S.T.A.L.K.E.R. Limited Edition",
   "item.kaffeid.pit_bull": "Pit Bull Energy",
   "item.kaffeid.burn_original": "Burn Original",
   "item.kaffeid.revo_alco": "REVO Alco Energy",
@@ -21,9 +28,11 @@
   "effect.kaffeid.intoxication": "Intoxicação",
   "effect.kaffeid.cardiac_arrest": "Parada cardíaca",
 
-  "death.attack.kaffeid.cardiac_arrest": "%1$s sofreu uma parada cardíaca por excesso de vigor",
-  "death.attack.kaffeid.cardiac_arrest.player": "%1$s sofreu uma parada cardíaca enquanto lutava contra %2$s",
-
   "tooltip.kaffeid.caffeine": "Cafeína: %s mg",
-  "tooltip.kaffeid.alcohol": "Teor alcoólico: %s%%"
+  "tooltip.kaffeid.alcohol": "Teor alcoólico: %s%%",
+  "tooltip.kaffeid.warning_high_caffeine": "Aviso: O consumo excessivo pode causar uma parada cardíaca!",
+  "tooltip.kaffeid.warning_alcohol": "Cuidado: A combinação de álcool e cafeína sobrecarrega o coração.",
+
+  "death.attack.kaffeid.cardiac_arrest": "O coração de %1$s não aguentou uma dose enorme de cafeína",
+  "death.attack.kaffeid.cardiac_arrest.player": "O coração de %1$s parou enquanto fugia de %2$s"
 }

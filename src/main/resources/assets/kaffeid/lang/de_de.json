@@ -1,5 +1,5 @@
 {
-  "itemGroup.kaffeid": "Kaffeid",
+  "itemGroup.kaffeid": "Kaffeid — Energy-Drinks & Kaffee",
   "block.kaffeid.coffee_bush": "Kaffeebusch",
   "item.kaffeid.green_coffee_bean": "Grüne Kaffeebohne",
   "item.kaffeid.roasted_coffee_bean": "Geröstete Kaffeebohne",
@@ -10,9 +10,16 @@
   "item.kaffeid.empty_can": "Leere Dose",
   "item.kaffeid.energy_can": "Energy-Drink",
 
+  "item.kaffeid.coffee_cup": "Keramikbecher",
+  "item.kaffeid.jacobs_3in1": "Jacobs Monarch 3-in-1-Beutel",
+  "item.kaffeid.maccoffee_3in1": "MacCoffee 3-in-1 Original-Beutel",
+  "item.kaffeid.jacobs_coffee": "Heißer Jacobs Monarch Kaffee",
+  "item.kaffeid.maccoffee_coffee": "Heißer MacCoffee Original",
+
   "item.kaffeid.non_stop_original": "Non Stop Original",
   "item.kaffeid.non_stop_boost": "Non Stop Boost",
-  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Limited",
+  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Moonlight",
+  "item.kaffeid.non_stop_stalker_red": "Non Stop S.T.A.L.K.E.R. Limited Edition",
   "item.kaffeid.pit_bull": "Pit Bull Energy",
   "item.kaffeid.burn_original": "Burn Original",
   "item.kaffeid.revo_alco": "REVO Alco Energy",
@@ -21,9 +28,11 @@
   "effect.kaffeid.intoxication": "Rausch",
   "effect.kaffeid.cardiac_arrest": "Herzstillstand",
 
-  "death.attack.kaffeid.cardiac_arrest": "%1$s erlitt durch zu viel Vitalität einen Herzstillstand",
-  "death.attack.kaffeid.cardiac_arrest.player": "%1$s erlitt im Kampf gegen %2$s einen Herzstillstand",
-
   "tooltip.kaffeid.caffeine": "Koffein: %s mg",
-  "tooltip.kaffeid.alcohol": "Alkoholgehalt: %s%%"
+  "tooltip.kaffeid.alcohol": "Alkoholgehalt: %s%%",
+  "tooltip.kaffeid.warning_high_caffeine": "Warnung: Übermäßiger Konsum kann einen Herzstillstand verursachen!",
+  "tooltip.kaffeid.warning_alcohol": "Vorsicht: Die Kombination von Alkohol und Koffein belastet das Herz.",
+
+  "death.attack.kaffeid.cardiac_arrest": "%1$s' Herz hielt der enormen Koffeinmenge nicht stand",
+  "death.attack.kaffeid.cardiac_arrest.player": "%1$s erlitt auf der Flucht vor %2$s einen Herzstillstand"
 }

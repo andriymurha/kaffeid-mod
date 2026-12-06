@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kaffeid:ground_coffee"
+    },
+    {
+      "item": "kaffeid:sweetener_powder"
+    },
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "minecraft:paper"
+    }
+  ],
+  "result": {
+    "id": "kaffeid:maccoffee_3in1",
+    "count": 3
+  }
+}

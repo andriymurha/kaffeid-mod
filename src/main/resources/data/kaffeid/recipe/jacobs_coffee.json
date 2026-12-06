@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kaffeid:jacobs_3in1"
+    },
+    {
+      "item": "kaffeid:coffee_cup"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    }
+  ],
+  "result": {
+    "id": "kaffeid:jacobs_coffee",
+    "count": 1
+  }
+}

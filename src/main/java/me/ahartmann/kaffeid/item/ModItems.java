@@ -156,4 +156,40 @@ public class ModItems {
                     )
             )
     );
+
+    public static final DeferredItem<Item> JACOBS_3IN1 = ITEMS.registerSimpleItem("jacobs_3in1");
+    public static final DeferredItem<Item> MACCOFFEE_3IN1 = ITEMS.registerSimpleItem("maccoffee_3in1");
+    public static final DeferredItem<Item> COFFEE_CUP = ITEMS.registerSimpleItem("coffee_cup");
+
+    public static final DeferredItem<EnergyCanItem> JACOBS_COFFEE = ITEMS.register(
+            "jacobs_coffee",
+            () -> new EnergyCanItem(
+                    new Item.Properties().stacksTo(16),
+                    "Jacobs Monarch",
+                    0x196F3D,
+                    0xE5B822,
+                    18,
+                    0,
+                    3,
+                    0.3f,
+                    COFFEE_CUP,
+                    List.of(() -> new MobEffectInstance(ModEffects.VIGOR, 1400, 0))
+            )
+    );
+
+    public static final DeferredItem<EnergyCanItem> MACCOFFEE_COFFEE = ITEMS.register(
+            "maccoffee_coffee",
+            () -> new EnergyCanItem(
+                    new Item.Properties().stacksTo(16),
+                    "MacCoffee",
+                    0xC81D25,
+                    0xF4A226,
+                    20,
+                    0,
+                    3,
+                    0.3f,
+                    COFFEE_CUP,
+                    List.of(() -> new MobEffectInstance(ModEffects.VIGOR, 1500, 0))
+            )
+    );
 }

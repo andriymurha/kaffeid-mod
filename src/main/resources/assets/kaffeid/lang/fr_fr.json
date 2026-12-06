@@ -1,5 +1,5 @@
 {
-  "itemGroup.kaffeid": "Kaffeid",
+  "itemGroup.kaffeid": "Kaffeid — Boissons énergisantes et café",
   "block.kaffeid.coffee_bush": "Caféier",
   "item.kaffeid.green_coffee_bean": "Grain de café vert",
   "item.kaffeid.roasted_coffee_bean": "Grain de café torréfié",
@@ -10,9 +10,16 @@
   "item.kaffeid.empty_can": "Canette vide",
   "item.kaffeid.energy_can": "Boisson énergisante",
 
+  "item.kaffeid.coffee_cup": "Tasse en céramique",
+  "item.kaffeid.jacobs_3in1": "Sachet Jacobs Monarch 3-en-1",
+  "item.kaffeid.maccoffee_3in1": "Sachet MacCoffee 3-en-1 Original",
+  "item.kaffeid.jacobs_coffee": "Café chaud Jacobs Monarch",
+  "item.kaffeid.maccoffee_coffee": "Café chaud MacCoffee Original",
+
   "item.kaffeid.non_stop_original": "Non Stop Original",
   "item.kaffeid.non_stop_boost": "Non Stop Boost",
-  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Limited",
+  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Moonlight",
+  "item.kaffeid.non_stop_stalker_red": "Non Stop S.T.A.L.K.E.R. Limited Edition",
   "item.kaffeid.pit_bull": "Pit Bull Energy",
   "item.kaffeid.burn_original": "Burn Original",
   "item.kaffeid.revo_alco": "REVO Alco Energy",
@@ -21,9 +28,11 @@
   "effect.kaffeid.intoxication": "Ivresse",
   "effect.kaffeid.cardiac_arrest": "Arrêt cardiaque",
 
-  "death.attack.kaffeid.cardiac_arrest": "%1$s a subi un arrêt cardiaque à cause d'un excès de vigueur",
-  "death.attack.kaffeid.cardiac_arrest.player": "%1$s a subi un arrêt cardiaque en combattant %2$s",
-
   "tooltip.kaffeid.caffeine": "Caféine : %s mg",
-  "tooltip.kaffeid.alcohol": "Teneur en alcool : %s%%"
+  "tooltip.kaffeid.alcohol": "Teneur en alcool : %s%%",
+  "tooltip.kaffeid.warning_high_caffeine": "Attention : une consommation excessive peut provoquer un arrêt cardiaque !",
+  "tooltip.kaffeid.warning_alcohol": "Prudence : associer alcool et caféine met le cœur à rude épreuve.",
+
+  "death.attack.kaffeid.cardiac_arrest": "Le cœur de %1$s n'a pas résisté à une dose massive de caféine",
+  "death.attack.kaffeid.cardiac_arrest.player": "Le cœur de %1$s s'est arrêté pendant sa fuite devant %2$s"
 }

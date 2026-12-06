@@ -1,5 +1,5 @@
 {
-  "itemGroup.kaffeid": "Kaffeid",
+  "itemGroup.kaffeid": "Kaffeid — Energy Drinks & Coffee",
   "block.kaffeid.coffee_bush": "Coffee Bush",
   "item.kaffeid.green_coffee_bean": "Green Coffee Bean",
   "item.kaffeid.roasted_coffee_bean": "Roasted Coffee Bean",
@@ -10,9 +10,16 @@
   "item.kaffeid.empty_can": "Empty Can",
   "item.kaffeid.energy_can": "Energy Drink",
 
+  "item.kaffeid.coffee_cup": "Ceramic Mug",
+  "item.kaffeid.jacobs_3in1": "Jacobs Monarch 3-in-1 Sachet",
+  "item.kaffeid.maccoffee_3in1": "MacCoffee 3-in-1 Original Sachet",
+  "item.kaffeid.jacobs_coffee": "Hot Jacobs Monarch Coffee",
+  "item.kaffeid.maccoffee_coffee": "Hot MacCoffee Original",
+
   "item.kaffeid.non_stop_original": "Non Stop Original",
   "item.kaffeid.non_stop_boost": "Non Stop Boost",
-  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Limited",
+  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Moonlight",
+  "item.kaffeid.non_stop_stalker_red": "Non Stop S.T.A.L.K.E.R. Limited Edition",
   "item.kaffeid.pit_bull": "Pit Bull Energy",
   "item.kaffeid.burn_original": "Burn Original",
   "item.kaffeid.revo_alco": "REVO Alco Energy",
@@ -25,5 +32,10 @@
   "death.attack.kaffeid.cardiac_arrest.player": "%1$s suffered cardiac arrest while fighting %2$s",
 
   "tooltip.kaffeid.caffeine": "Caffeine: %s mg",
-  "tooltip.kaffeid.alcohol": "Alcohol: %s%%"
+  "tooltip.kaffeid.alcohol": "Alcohol: %s%%",
+  "tooltip.kaffeid.warning_high_caffeine": "Warning: Excessive consumption may cause cardiac arrest!",
+  "tooltip.kaffeid.warning_alcohol": "Caution: Combining alcohol and caffeine puts a strain on your heart.",
+
+  "death.attack.kaffeid.cardiac_arrest": "%1$s's heart couldn't take that much caffeine",
+  "death.attack.kaffeid.cardiac_arrest.player": "%1$s's heart stopped while fleeing from %2$s"
 }

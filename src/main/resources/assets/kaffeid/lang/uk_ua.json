@@ -1,29 +1,40 @@
 {
-  "itemGroup.kaffeid": "Kaffeid",
-  "block.kaffeid.coffee_bush": "Кавовий кущ",
-  "item.kaffeid.green_coffee_bean": "Зелене кавове зерно",
-  "item.kaffeid.roasted_coffee_bean": "Обсмажене кавове зерно",
-  "item.kaffeid.ground_coffee": "Мелена кава",
-  "item.kaffeid.caffeine_powder": "Кофеїн",
-  "item.kaffeid.taurine_powder": "Таурин",
-  "item.kaffeid.sweetener_powder": "Підсолоджувач",
-  "item.kaffeid.empty_can": "Порожня бляшанка",
-  "item.kaffeid.energy_can": "Енергетичний напій",
+  "itemGroup.kaffeid": "Kaffeid — Енергетики та Кава",
 
-  "item.kaffeid.non_stop_original": "Non Stop Original",
-  "item.kaffeid.non_stop_boost": "Non Stop Boost",
-  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Limited",
-  "item.kaffeid.pit_bull": "Pit Bull Energy",
-  "item.kaffeid.burn_original": "Burn Original",
+  "item.kaffeid.empty_can": "Порожня алюмінієва банка",
+  "item.kaffeid.caffeine_powder": "Порошок кофеїну",
+  "item.kaffeid.taurine_powder": "Порошок таурину",
+  "item.kaffeid.sweetener_powder": "Підсолоджувач",
+  "item.kaffeid.energy_can": "Енергетичний напій",
+  "item.kaffeid.green_coffee_bean": "Зелене кавове зерно",
+  "item.kaffeid.roasted_coffee_bean": "Смажене кавове зерно",
+  "item.kaffeid.ground_coffee": "Мелена кава",
+
+  "item.kaffeid.coffee_cup": "Керамічне горнятко",
+  "item.kaffeid.jacobs_3in1": "Стік Jacobs Monarch 3 в 1",
+  "item.kaffeid.maccoffee_3in1": "Пакетик MacCoffee 3 в 1 Original",
+  "item.kaffeid.jacobs_coffee": "Гаряча кава Jacobs Monarch",
+  "item.kaffeid.maccoffee_coffee": "Гаряча кава MacCoffee Original",
+
+  "item.kaffeid.non_stop_original": "NON STOP Original",
+  "item.kaffeid.non_stop_boost": "NON STOP Boost",
+  "item.kaffeid.non_stop_stalker": "NON STOP S.T.A.L.K.E.R. Moonlight",
+  "item.kaffeid.non_stop_stalker_red": "NON STOP S.T.A.L.K.E.R. Limited Edition",
+  "item.kaffeid.pit_bull": "PIT BULL Energy",
+  "item.kaffeid.burn_original": "BURN Original",
   "item.kaffeid.revo_alco": "REVO Alco Energy",
+
+  "block.kaffeid.coffee_bush": "Кавовий кущ",
 
   "effect.kaffeid.vigor": "Бадьорість",
   "effect.kaffeid.intoxication": "Сп'яніння",
   "effect.kaffeid.cardiac_arrest": "Зупинка серця",
 
-  "death.attack.kaffeid.cardiac_arrest": "У %1$s зупинилося серце через надмірну бадьорість",
-  "death.attack.kaffeid.cardiac_arrest.player": "%1$s помер від зупинки серця під час битви з %2$s",
-
   "tooltip.kaffeid.caffeine": "Кофеїн: %s мг",
-  "tooltip.kaffeid.alcohol": "Міцність: %s%%"
+  "tooltip.kaffeid.alcohol": "Міцність: %s%% алк.",
+  "tooltip.kaffeid.warning_high_caffeine": "Увага: надмірне вживання може спричинити зупинку серця!",
+  "tooltip.kaffeid.warning_alcohol": "Обережно: поєднання алкоголю та кофеїну перевантажує серце.",
+
+  "death.attack.kaffeid.cardiac_arrest": "Серце %1$s не витримало шаленої дози кофеїну",
+  "death.attack.kaffeid.cardiac_arrest.player": "Серце %1$s зупинилося під час втечі від %2$s"
 }

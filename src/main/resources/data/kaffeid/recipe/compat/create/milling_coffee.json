@@ -19,6 +19,7 @@
     },
     {
       "id": "kaffeid:ground_coffee",
+      "count": 1,
       "chance": 0.5
     }
   ]

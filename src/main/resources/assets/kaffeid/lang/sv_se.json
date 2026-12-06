@@ -1,5 +1,5 @@
 {
-  "itemGroup.kaffeid": "Kaffeid",
+  "itemGroup.kaffeid": "Kaffeid — Energidrycker och kaffe",
   "block.kaffeid.coffee_bush": "Kaffebuske",
   "item.kaffeid.green_coffee_bean": "Gröna kaffebönor",
   "item.kaffeid.roasted_coffee_bean": "Rostade kaffebönor",
@@ -10,9 +10,16 @@
   "item.kaffeid.empty_can": "Tom burk",
   "item.kaffeid.energy_can": "Energidryck",
 
+  "item.kaffeid.coffee_cup": "Keramisk mugg",
+  "item.kaffeid.jacobs_3in1": "Jacobs Monarch 3-i-1-påse",
+  "item.kaffeid.maccoffee_3in1": "MacCoffee 3-i-1 Original-påse",
+  "item.kaffeid.jacobs_coffee": "Varmt Jacobs Monarch-kaffe",
+  "item.kaffeid.maccoffee_coffee": "Varmt MacCoffee Original-kaffe",
+
   "item.kaffeid.non_stop_original": "Non Stop Original",
   "item.kaffeid.non_stop_boost": "Non Stop Boost",
-  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Limited",
+  "item.kaffeid.non_stop_stalker": "Non Stop S.T.A.L.K.E.R. Moonlight",
+  "item.kaffeid.non_stop_stalker_red": "Non Stop S.T.A.L.K.E.R. Limited Edition",
   "item.kaffeid.pit_bull": "Pit Bull Energy",
   "item.kaffeid.burn_original": "Burn Original",
   "item.kaffeid.revo_alco": "REVO Alco Energy",
@@ -21,9 +28,11 @@
   "effect.kaffeid.intoxication": "Berusning",
   "effect.kaffeid.cardiac_arrest": "Hjärtstillestånd",
 
-  "death.attack.kaffeid.cardiac_arrest": "%1$s fick hjärtstillestånd av för mycket vitalitet",
-  "death.attack.kaffeid.cardiac_arrest.player": "%1$s fick hjärtstillestånd i striden mot %2$s",
-
   "tooltip.kaffeid.caffeine": "Koffein: %s mg",
-  "tooltip.kaffeid.alcohol": "Alkoholhalt: %s%%"
+  "tooltip.kaffeid.alcohol": "Alkoholhalt: %s%%",
+  "tooltip.kaffeid.warning_high_caffeine": "Varning: Överdriven konsumtion kan orsaka hjärtstillestånd!",
+  "tooltip.kaffeid.warning_alcohol": "Var försiktig: Kombinationen av alkohol och koffein belastar hjärtat.",
+
+  "death.attack.kaffeid.cardiac_arrest": "%1$s hjärta klarade inte av den enorma koffeindosen",
+  "death.attack.kaffeid.cardiac_arrest.player": "%1$s hjärta stannade när hen flydde från %2$s"
 }
